@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MediVision — Brain Tumor Detection</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+</head>
+<body>
+<div class="app">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">🧠</div>
+        <div>
+          <div class="brand-name">MediVision <span>AI</span></div>
+          <div class="brand-sub">Brain Tumor Detection System</div>
+        </div>
+      </div>
+      <div class="status-pill" id="statusPill">
+        <span class="dot"></span> Checking…
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Upload Panel -->
+    <section class="card upload-card">
+      <div class="card-title">Upload MRI Scan</div>
+      <div class="upload-zone" id="uploadZone">
+        <input type="file" id="fileInput" accept=".png,.jpg,.jpeg" />
+        <div class="upload-icon">🩻</div>
+        <div class="upload-label">Drop MRI image here or click to browse</div>
+        <div class="upload-hint">PNG · JPG · JPEG — Max 10MB</div>
+      </div>
+      <div id="previewWrap" class="preview-wrap" style="display:none">
+        <img id="previewImg" class="preview-img" alt="MRI Preview"/>
+        <div id="previewName" class="preview-name"></div>
+      </div>
+      <button class="btn-analyze" id="btnAnalyze" disabled>🔬 Analyze MRI</button>
+      <div class="progress-wrap" id="progressWrap">
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-label" id="progressLabel">Analyzing…</div>
+      </div>
+    </section>
+
+    <!-- Results Panel -->
+    <section class="card result-card" id="resultCard" style="display:none">
+      <div class="card-title">Analysis Result</div>
+
+      <!-- Diagnosis Badge -->
+      <div class="diagnosis-box" id="diagnosisBox">
+        <div class="diagnosis-label" id="diagnosisLabel"></div>
+        <div class="confidence-row">
+          <span class="confidence-text" id="confidenceText"></span>
+          <div class="confidence-bar-wrap">
+            <div class="confidence-bar-fill" id="confidenceBarFill"></div>
+          </div>
+        </div>
+        <div class="severity-badge" id="severityBadge"></div>
+        <div class="diagnosis-desc" id="diagnosisDesc"></div>
+      </div>
+
+      <!-- Images -->
+      <div class="images-row">
+        <div class="image-box">
+          <div class="image-label">Original MRI</div>
+          <img id="originalImg" class="result-img" alt="Original MRI"/>
+        </div>
+        <div class="image-box">
+          <div class="image-label">Grad-CAM Heatmap</div>
+          <img id="gradcamImg" class="result-img" alt="Grad-CAM"/>
+          <div class="image-hint">🔴 Red areas = high tumor probability</div>
+        </div>
+      </div>
+
+      <!-- Class Probabilities -->
+      <div class="probs-section">
+        <div class="probs-title">All Class Probabilities</div>
+        <div id="probsList" class="probs-list"></div>
+      </div>
+
+      <!-- Download Report -->
+      <button class="btn-report" id="btnReport">📄 Download PDF Report</button>
+
+      <!-- Disclaimer -->
+      <div class="disclaimer">
+        ⚠️ This AI analysis is for educational purposes only.
+        Always consult a qualified medical professional for diagnosis.
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
